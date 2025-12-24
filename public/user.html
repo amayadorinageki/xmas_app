@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>共有クリスマスツリー</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div id="login" class="panel">
+    <h1>🎄 共有クリスマスツリー</h1>
+    <label>名前</label>
+    <input id="name" placeholder="例：なげきっず" maxlength="20" />
+    <label>入室コード</label>
+    <input id="joinCode" placeholder="配信で案内されたコード" />
+    <button id="loginBtn">入る</button>
+    <p id="loginErr" class="error"></p>
+    <p style="opacity:.8;font-size:12px;margin-top:12px;">※ 管理者ページは別URL（/admin）</p>
+  </div>
+
+  <div id="app" class="hidden">
+    <aside class="sidebar">
+      <h2>オーナメント</h2>
+
+      <div class="ornaments">
+        <button class="ornBtn" id="ornFREE" data-type="FREE">
+          <img src="ornament_free.png" alt="FREE" />
+          <span>FREE</span>
+          <span class="tag" id="tagFREE">誰でも</span>
+        </button>
+
+        <button class="ornBtn" id="ornA" data-type="A" disabled>
+          <img src="ornament_A.png" alt="A" />
+          <span>A</span>
+          <span class="tag" id="tagA">権限A</span>
+        </button>
+
+        <button class="ornBtn" id="ornB" data-type="B" disabled>
+          <img src="ornament_B.png" alt="B" />
+          <span>B</span>
+          <span class="tag" id="tagB">権限B</span>
+        </button>
+      </div>
+
+      <div class="hint">
+        ・置けるのは 1種につき1個まで（FREE/A/B）<br/>
+        ・自分の飾りはドラッグで移動できます（離した時に反映）
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>ログイン名：<b id="myName"></b></div>
+        <div>反映：<b>1秒ごと</b></div>
+      </div>
+
+      <canvas id="canvas" width="900" height="650"></canvas>
+      <div class="note">オーナメントを選んでツリーをクリック。自分の飾りはドラッグで移動OK。</div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>

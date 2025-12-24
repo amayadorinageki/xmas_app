@@ -1,0 +1,130 @@
+:root{
+  --bg1:#081225;
+  --bg2:#0b2a1f;
+  --card: rgba(255,255,255,.08);
+  --line: rgba(255,255,255,.14);
+  --text:#eef6ff;
+  --muted: rgba(255,255,255,.75);
+  --gold:#f6d365;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans JP", sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 600px at 20% 10%, rgba(246,211,101,.18), transparent 60%),
+    radial-gradient(700px 500px at 80% 20%, rgba(126,232,250,.14), transparent 60%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+.hidden{display:none;}
+
+.snow{
+  position:fixed; inset:0; pointer-events:none; opacity:.55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.7), transparent 55%),
+    radial-gradient(2px 2px at 120px 140px, rgba(255,255,255,.6), transparent 55%),
+    radial-gradient(1.6px 1.6px at 260px 60px, rgba(255,255,255,.55), transparent 55%),
+    radial-gradient(1.8px 1.8px at 380px 220px, rgba(255,255,255,.55), transparent 55%);
+  background-size: 420px 320px;
+  animation: snow 12s linear infinite;
+}
+@keyframes snow{
+  from{transform: translateY(-40px);}
+  to{transform: translateY(320px);}
+}
+
+.panel{
+  max-width: 460px;
+  margin: 8vh auto;
+  padding: 26px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.panel h1{margin:0 0 10px;letter-spacing:.02em;}
+label{display:block;margin-top:14px;color:var(--muted);}
+input{
+  width:100%;
+  padding:12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(0,0,0,.22);
+  color: var(--text);
+  outline: none;
+}
+input:focus{border-color: rgba(246,211,101,.55);}
+button{
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: 0;
+  color:#0b1020;
+  background: linear-gradient(135deg, var(--gold), #ffef9a);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(246,211,101,.20);
+}
+button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;}
+.error{color:#ffb4b4;}
+
+#app{display:grid;grid-template-columns: 300px 1fr; min-height:100vh;}
+.sidebar{
+  padding: 18px;
+  border-right: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
+}
+.sidebar h2,.sidebar h3{margin:8px 0 10px;letter-spacing:.03em;}
+
+.ornaments{display:flex;flex-direction:column;gap:10px;}
+.ornBtn{
+  display:flex; align-items:center; gap:10px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.07);
+  color: var(--text);
+  text-align:left;
+}
+.ornBtn img{width:42px;height:42px;object-fit:contain;filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));}
+.ornBtn .tag{margin-left:auto; font-size:12px; opacity:.85;}
+.ornBtn.active{outline:2px solid rgba(246,211,101,.65);}
+.hint{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.5;}
+
+.main{padding: 18px;}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+#canvas{
+  display:block;
+  width: min(980px, 100%);
+  height:auto;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  touch-action: none; /* タッチドラッグ対応 */
+}
+.note{margin-top:10px;color:var(--muted);font-size:12px;}
+
+.userList{display:flex;flex-direction:column;gap:10px;}
+.userItem{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.07);
+}
+.chk{display:flex;gap:10px;align-items:center;}
+.chk label{margin:0;color:var(--text);opacity:.9;display:flex;gap:6px;align-items:center;}
+.smallbtn{background:rgba(255,255,255,.10); color:var(--text); border:1px solid var(--line); box-shadow:none;}
+.danger{background: linear-gradient(135deg, #ff7a7a, #ffb3b3); box-shadow:none;}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理者｜共有クリスマスツリー</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div id="login" class="panel">
+    <h1>🎄 管理者ログイン</h1>
+    <label>表示名（任意）</label>
+    <input id="name" placeholder="admin" maxlength="20" />
+    <label>管理者パスワード</label>
+    <input id="adminPassword" type="password" placeholder="強いPW推奨" />
+    <button id="loginBtn">管理者として入る</button>
+    <p id="loginErr" class="error"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <aside class="sidebar">
+      <h2>管理者</h2>
+
+      <button id="downloadBtn">PNGをDL</button>
+      <button id="clearBtn" class="danger">全部消す</button>
+
+      <h3>参加者の権限</h3>
+      <div id="userList" class="userList"></div>
+
+      <div class="hint">
+        ・A/Bを付与すると参加者が置けるようになります<br/>
+        ・管理者は全員分の飾りをドラッグで動かせます
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>管理者：<b id="myName"></b></div>
+        <div>反映：<b>1秒ごと</b></div>
+      </div>
+
+      <div class="ornaments" style="max-width:320px;margin-bottom:10px;">
+        <button class="ornBtn" id="ornFREE" data-type="FREE">
+          <img src="ornament_free.png" alt="FREE" /><span>FREE</span>
+        </button>
+        <button class="ornBtn" id="ornA" data-type="A">
+          <img src="ornament_A.png" alt="A" /><span>A</span>
+        </button>
+        <button class="ornBtn" id="ornB" data-type="B">
+          <img src="ornament_B.png" alt="B" /><span>B</span>
+        </button>
+      </div>
+
+      <canvas id="canvas" width="900" height="650"></canvas>
+      <div class="note">クリックで配置。ドラッグで移動（管理者は全員分OK）。</div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
